@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack — Учёт финансов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span>FinTrack</span>
+    </div>
+    <div class="total-block">
+      <span class="total-label">Баланс</span>
+      <span id="total-display" class="total-amount">0.00 MDL</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- FORM -->
+    <section class="card form-card">
+      <h2 class="card-title">Новая транзакция</h2>
+      <form id="transaction-form" novalidate>
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="amount">Сумма <span class="hint">(+ доход / − расход)</span></label>
+            <input type="number" id="amount" placeholder="0.00" step="0.01" />
+            <span class="error" id="err-amount"></span>
+          </div>
+
+          <div class="field">
+            <label for="category">Категория</label>
+            <select id="category">
+              <option value="">— Выберите —</option>
+              <option value="Зарплата">💼 Зарплата</option>
+              <option value="Фриланс">🖥️ Фриланс</option>
+              <option value="Инвестиции">📈 Инвестиции</option>
+              <option value="Продукты">🛒 Продукты</option>
+              <option value="Транспорт">🚌 Транспорт</option>
+              <option value="Развлечения">🎮 Развлечения</option>
+              <option value="Здоровье">💊 Здоровье</option>
+              <option value="Жильё">🏠 Жильё</option>
+              <option value="Образование">📚 Образование</option>
+              <option value="Прочее">🔖 Прочее</option>
+            </select>
+            <span class="error" id="err-category"></span>
+          </div>
+
+          <div class="field full">
+            <label for="description">Описание</label>
+            <input type="text" id="description" placeholder="Опишите транзакцию…" maxlength="200" />
+            <span class="error" id="err-description"></span>
+          </div>
+
+        </div>
+        <button type="submit" class="btn-add">+ Добавить транзакцию</button>
+      </form>
+    </section>
+
+    <!-- TABLE -->
+    <section class="card table-card">
+      <h2 class="card-title">История транзакций</h2>
+      <div class="table-wrap">
+        <table id="transactions-table">
+          <thead>
+            <tr>
+              <th>Дата и Время</th>
+              <th>Категория</th>
+              <th>Описание</th>
+              <th>Сумма</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body">
+            <tr class="empty-row" id="empty-row">
+              <td colspan="5">Транзакций пока нет. Добавьте первую!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section class="card detail-card" id="detail-card">
+      <h2 class="card-title">Детали транзакции</h2>
+      <div id="detail-content" class="detail-content">
+        <p class="detail-placeholder">Нажмите на строку таблицы, чтобы увидеть подробности</p>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src=":src/index.js"></script>
+</body>
+</html>
